@@ -1,0 +1,110 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║                  WebSocket Inspector - Quick Reference                ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+📁 PROJECT STRUCTURE
+├─ src/                    Backend (Node.js + TypeScript)
+│  ├─ server.ts           WebSocket proxy & REST API
+│  ├─ connectionManager.ts Connection state management
+│  └─ types/              TypeScript definitions
+├─ client/                 Frontend (React + MUI)
+│  └─ src/
+│     ├─ App.tsx          Main application
+│     └─ components/      UI components
+├─ dist/                   Built backend
+└─ public/                Built frontend
+
+🚀 QUICK COMMANDS
+┌────────────────────────────────────────────────────────────────────┐
+│ Development                                                         │
+├────────────────────────────────────────────────────────────────────┤
+│ npm run dev:server     # Start backend (port 3000)                 │
+│ npm run dev:client     # Start frontend (port 5173)                │
+├────────────────────────────────────────────────────────────────────┤
+│ Production                                                          │
+├────────────────────────────────────────────────────────────────────┤
+│ npm run build          # Build everything                          │
+│ npm start              # Run production server                     │
+├────────────────────────────────────────────────────────────────────┤
+│ Testing                                                             │
+├────────────────────────────────────────────────────────────────────┤
+│ npx ts-node test-client.ts  # Run test WebSocket client           │
+└────────────────────────────────────────────────────────────────────┘
+
+🔧 CONFIGURATION (.env)
+┌────────────────────────────────────────────────────────────────────┐
+│ PORT=3000                           # Server port                  │
+│ TARGET_WS_URL=wss://api.example.com # Target WebSocket server      │
+└────────────────────────────────────────────────────────────────────┘
+
+🌐 ENDPOINTS
+┌────────────────────────────────────────────────────────────────────┐
+│ WebSocket Proxy                                                    │
+│ ws://localhost:3000/ws                                             │
+├────────────────────────────────────────────────────────────────────┤
+│ REST API                                                           │
+│ GET /api/connections                List all connections           │
+│ GET /api/connections/:id/messages   Get message history            │
+│ GET /api/connections/:id/stream     SSE real-time stream           │
+├────────────────────────────────────────────────────────────────────┤
+│ Web Interface                                                      │
+│ http://localhost:3000                Production UI                 │
+│ http://localhost:5173                Development UI (Vite)         │
+└────────────────────────────────────────────────────────────────────┘
+
+💡 USAGE FLOW
+┌────────────────────────────────────────────────────────────────────┐
+│ 1. Configure TARGET_WS_URL in .env                                 │
+│ 2. Start server: npm run dev:server                                │
+│ 3. Connect client to: ws://localhost:3000/ws                       │
+│ 4. Open browser: http://localhost:3000                             │
+│ 5. Watch messages in real-time!                                    │
+└────────────────────────────────────────────────────────────────────┘
+
+📚 DOCUMENTATION
+├─ README.md          Complete documentation
+├─ QUICKSTART.md      Quick start guide
+├─ DEVELOPMENT.md     Development workflow
+└─ PROJECT_SUMMARY.md Implementation summary
+
+🎯 KEY FEATURES
+✓ Real-time WebSocket message inspection
+✓ Bidirectional traffic forwarding
+✓ Multiple concurrent connections
+✓ Server-Sent Events (SSE) streaming
+✓ Material-UI web interface
+✓ TypeScript throughout
+✓ Azure deployment ready
+
+⚡ EXAMPLE CLIENT CODE
+┌────────────────────────────────────────────────────────────────────┐
+│ const ws = new WebSocket('ws://localhost:3000/ws');                │
+│                                                                    │
+│ ws.onopen = () => {                                                │
+│   ws.send(JSON.stringify({ message: 'Hello!' }));                 │
+│ };                                                                 │
+│                                                                    │
+│ ws.onmessage = (event) => {                                        │
+│   console.log('Received:', event.data);                            │
+│ };                                                                 │
+└────────────────────────────────────────────────────────────────────┘
+
+🔍 TROUBLESHOOTING
+┌────────────────────────────────────────────────────────────────────┐
+│ Issue                          Solution                            │
+├────────────────────────────────────────────────────────────────────┤
+│ Port 3000 in use               Change PORT in .env                 │
+│ Connection fails               Check TARGET_WS_URL                 │
+│ Frontend not loading           Run: npm run build:client           │
+│ Module errors                  Run: npm install                    │
+└────────────────────────────────────────────────────────────────────┘
+
+☁️ AZURE DEPLOYMENT
+1. Build: npm run build
+2. Deploy via Azure CLI or GitHub Actions
+3. Set TARGET_WS_URL environment variable in Azure
+4. Enable WebSocket support in Azure portal
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Status: ✅ READY FOR USE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
